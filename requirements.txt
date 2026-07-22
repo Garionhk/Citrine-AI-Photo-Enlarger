@@ -1,0 +1,10 @@
+# Citrine Photo — runtime dependencies
+PySide6>=6.6
+Pillow>=10.0
+numpy>=1.24
+piexif>=1.1.3
+requests>=2.31
+pillow-heif>=0.13   # HEIC input support
+
+# Packaging (dev only)
+# pyinstaller>=6.0

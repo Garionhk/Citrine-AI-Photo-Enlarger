@@ -1,0 +1,60 @@
+# ---------------------------------------------------------------- Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+*.egg
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ---------------------------------------------------------------- Virtual envs
+.venv/
+venv/
+env/
+ENV/
+
+# ---------------------------------------------------------------- PyInstaller
+# build/ = workpath, dist/ = output (incl. dist/CitrinePhoto and the ~10GB zip).
+build/
+dist/
+
+# ---------------------------------------------------------------- Runtime data
+# Everything under data/ is generated or downloaded at runtime and is large
+# (embedded Python + torch cu128 + GGUF models ≈ 10GB), plus per-user config,
+# logs, and output images. Never committed.
+data/
+
+# ---------------------------------------------------------------- Logs & temp
+*.log
+*.part            # partial (resumable) downloads
+*.json.tmp        # atomic config-write temp
+*.json.bad        # quarantined corrupt config
+
+# ---------------------------------------------------------------- SeedVR2 vendor
+# Inference code fetched by fetch_vendor.py / installer._step_vendor — pulled
+# from upstream at build/install time, not redistributed in the repo.
+# (vendor/__init__.py IS tracked; only the fetched packages are ignored.)
+citrine/resources/seedvr2/vendor/seedvr2_numz/
+citrine/resources/seedvr2/vendor/seedvr_bytedance/
+citrine/resources/seedvr2/_smoke/
+citrine/resources/seedvr2/_vendor_stage/
+
+# ---------------------------------------------------------------- Generated icons
+# The PNG pack is regenerated with `python make_icons.py`. The runtime icons
+# citrine/resources/icon.png and icon.ico ARE tracked (the specs embed them and
+# the app loads them), so they are intentionally NOT ignored here.
+icons/
+
+# ---------------------------------------------------------------- IDE / editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ---------------------------------------------------------------- OS
+.DS_Store
+Thumbs.db
+desktop.ini

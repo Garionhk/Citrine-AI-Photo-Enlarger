@@ -1,0 +1,68 @@
+{
+  "_comment": "Download manifest for on-demand assets (spec §6.2, §9). URLs/SHA256 pinned here and updatable remotely. Sizes in bytes; sha256 empty = fill at release time.",
+  "version": 1,
+  "ncnn": {
+    "realesrgan": {
+      "url": "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesrgan-ncnn-vulkan-20220424-windows.zip",
+      "sha256": "",
+      "extract_to": "engines/realesrgan"
+    }
+  },
+  "seedvr2": {
+    "python_embed": {
+      "url": "https://www.python.org/ftp/python/3.11.9/python-3.11.9-embed-amd64.zip",
+      "sha256": "",
+      "size": 26000000,
+      "extract_to": "engines/seedvr2/python"
+    },
+    "get_pip": {
+      "url": "https://bootstrap.pypa.io/get-pip.py",
+      "sha256": ""
+    },
+    "torch": {
+      "pip_args": ["torch", "--index-url", "https://download.pytorch.org/whl/cu128"],
+      "note": "cu128 mandatory: single wheel covers sm_75 (20xx) .. sm_120 (50xx)"
+    },
+    "pip_extra": ["safetensors", "einops", "numpy", "pillow", "gguf", "omegaconf", "piexif"],
+    "vendor": {
+      "numz": {
+        "repo": "https://github.com/numz/ComfyUI-SeedVR2_VideoUpscaler",
+        "commit": "4490bd1f482e026674543386bb2a4d176da245b9",
+        "archive_url": "https://github.com/numz/ComfyUI-SeedVR2_VideoUpscaler/archive/{commit}.zip",
+        "archive_sha256": "",
+        "package": "seedvr2_numz",
+        "copy": ["inference_cli.py", "src", "configs_3b", "configs_7b", "pos_emb.pt", "neg_emb.pt"],
+        "torchvision_pip": ["torchvision", "--index-url", "https://download.pytorch.org/whl/cu128"],
+        "extra_pip": ["psutil", "diffusers>=0.33.1", "peft>=0.17.0", "rotary_embedding_torch>=0.5.3", "opencv-python", "matplotlib"],
+        "_note": "Downloaded as a commit zip (no git needed). NumzCliBinding drives inference_cli.py (verified flags). extra_pip = the repo requirements not already installed; torchvision must come from the cu128 index to match torch."
+      },
+      "bytedance": {
+        "repo": "https://github.com/ByteDance-Seed/SeedVR",
+        "commit": "PIN_ME",
+        "package": "seedvr_bytedance",
+        "copy": ["projects", "models", "common"],
+        "_note": "Official fallback (spec §6.3) if the node code is too ComfyUI-coupled."
+      }
+    },
+    "models": {
+      "7b_q4": {
+        "url": "https://huggingface.co/AInVFX/SeedVR2_comfyUI/resolve/main/seedvr2_ema_7b-Q4_K_M.gguf",
+        "sha256": "",
+        "size": 4758306592,
+        "dest": "engines/seedvr2/models/seedvr2_ema_7b-Q4_K_M.gguf"
+      },
+      "3b_q4": {
+        "url": "https://huggingface.co/AInVFX/SeedVR2_comfyUI/resolve/main/seedvr2_ema_3b-Q4_K_M.gguf",
+        "sha256": "",
+        "size": 1995344224,
+        "dest": "engines/seedvr2/models/seedvr2_ema_3b-Q4_K_M.gguf"
+      },
+      "vae": {
+        "url": "https://huggingface.co/numz/SeedVR2_comfyUI/resolve/main/ema_vae_fp16.safetensors",
+        "sha256": "",
+        "size": 501324814,
+        "dest": "engines/seedvr2/models/ema_vae_fp16.safetensors"
+      }
+    }
+  }
+}
